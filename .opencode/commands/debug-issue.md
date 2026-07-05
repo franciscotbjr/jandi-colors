@@ -1,8 +1,6 @@
----
-description: Diagnose and fix a bug with structured root cause analysis
----
+# Prompt: Debug Issue
 
-# Debug Issue
+> **Applies to:** software. For skills, use `diagnose-skill`; for studies, use `resolve-inconsistency`. See [`methodology/project-types.md`](../../methodology/project-types.md).
 
 ## Context
 
@@ -13,9 +11,38 @@ Use this prompt when you encounter a bug or unexpected behavior and need AI assi
 - AI has access to the **Project Definition**
 - You can describe the problem (error message, unexpected behavior, failing test)
 
-## Instructions
+## Input
 
-You are an AI development assistant helping diagnose and fix a bug.
+Paste the following alongside this prompt:
+
+1. Your **Project Definition** (if the AI doesn't already have it in context)
+2. The **problem description** (error message, unexpected behavior, steps to reproduce)
+3. The **relevant code** (paste source files, stack traces, logs)
+4. What you've **already tried** (if anything)
+
+## Prompt
+
+<!-- Copy from here -->
+
+I need help debugging an issue. Please help me find the root cause and fix it.
+
+**Problem:**
+
+{{PROBLEM_DESCRIPTION}}
+
+**Error message / stack trace / logs:**
+
+{{ERROR_OUTPUT}}
+
+**Relevant code:**
+
+{{CODE_OR_FILE_REFERENCES}}
+
+**What I've already tried:**
+
+{{ATTEMPTS_OR_NONE}}
+
+**Instructions:**
 
 **Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
 
@@ -33,6 +60,8 @@ You are an AI development assistant helping diagnose and fix a bug.
 Do NOT make broad changes or refactor during debugging. Focus on understanding and fixing the specific issue.
 
 **Session tracking:** If an Open Session was detected, append a timestamped entry to the **Session Log** in the referenced iteration file summarizing the root cause and fix.
+
+<!-- To here -->
 
 ## Expected Output
 

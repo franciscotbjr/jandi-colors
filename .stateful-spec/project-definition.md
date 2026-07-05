@@ -5,6 +5,8 @@
 - **Name:** Jandi Colors
 - **npm package:** `@jandi/colors` v0.1.0
 - **Description:** Color palette of 8 design tokens, derived from the blue pigment of jenipapo (Genipa americana), distributed as multi-format tokens (CSS, SCSS, JSON, Tailwind, Swift, Kotlin, Rust)
+- **Project Type:** software — determines which conventions, templates, and operations apply (`software` is the default). See [`methodology/project-types.md`](methodology/project-types.md).
+- **Category:** design system / library (multi-format design tokens)
 - **Repository:** `https://github.com/franciscotbjr/jandi-colors`
 - **License:** MIT
 - **Author:** Francisco Tarcizo Bomfim Junior (Chico)

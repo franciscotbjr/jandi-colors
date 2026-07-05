@@ -1,8 +1,4 @@
----
-description: Update docs after implementing a change
----
-
-# Update Documentation
+# Prompt: Update Documentation
 
 ## Context
 
@@ -13,13 +9,29 @@ Use this prompt after implementing a feature or change to ensure all relevant do
 - Implementation is complete (Phase 4 done)
 - AI has context about what was changed
 
-## Instructions
+## Input
 
-You are an AI development assistant updating project documentation after changes.
+Paste the following alongside this prompt:
 
-**Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
+1. A **summary of what was implemented** (or confirm the AI has it in context)
+2. The **current version** of the project (for CHANGELOG entries)
+3. Optionally: the current content of files that need updating
+
+## Prompt
+
+<!-- Copy from here -->
+
+Please help me update the project documentation after the following changes.
+
+**What was implemented:**
+
+{{IMPLEMENTATION_SUMMARY}}
+
+**Current project version:** {{VERSION}}
 
 For each documentation file below, determine if it needs updating and produce the updated content:
+
+**Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
 
 1. **README.md** — Does the change affect setup instructions, usage examples, API surface, or feature list? If yes, provide the updated sections.
 
@@ -39,6 +51,8 @@ For each documentation file below, determine if it needs updating and produce th
 For each file, either provide the full updated content or clearly mark the sections that changed.
 
 **Session tracking:** If an Open Session was detected, append a timestamped entry to the **Session Log** in the referenced iteration file summarizing which documents were updated.
+
+<!-- To here -->
 
 ## Expected Output
 

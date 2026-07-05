@@ -1,4 +1,6 @@
-# Refactor Code
+# Prompt: Refactor Code
+
+> **Applies to:** software. For skills, use `revise-skill`; for studies, use `restructure-argument`. See [`methodology/project-types.md`](../../methodology/project-types.md).
 
 ## Context
 
@@ -10,9 +12,34 @@ Use this prompt when you need to restructure existing code without changing its 
 - You know what code needs refactoring and why
 - Existing tests pass (baseline for behavior preservation)
 
-## Instructions
+## Input
 
-You are an AI development assistant helping refactor code safely.
+Paste the following alongside this prompt:
+
+1. Your **Project Definition** (if the AI doesn't already have it in context)
+2. The **code to refactor** (paste the source or reference the files)
+3. The **reason for refactoring** (what problem the current structure causes)
+4. Optionally: what the **desired outcome** looks like
+
+## Prompt
+
+<!-- Copy from here -->
+
+I need to refactor the following code. The refactoring must NOT change any external behavior — all existing tests must continue to pass.
+
+**Code to refactor:**
+
+{{CODE_OR_FILE_REFERENCES}}
+
+**Why this needs refactoring:**
+
+{{REASON}}
+
+**Desired outcome (if known):**
+
+{{DESIRED_STRUCTURE_OR_NONE}}
+
+**Instructions:**
 
 **Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
 
@@ -30,6 +57,8 @@ You are an AI development assistant helping refactor code safely.
 If you think the refactoring should also change behavior (e.g., fix a bug discovered during refactoring), flag it separately — do not mix behavior changes with structural refactoring.
 
 **Session tracking:** If an Open Session was detected, append a timestamped entry to the **Session Log** in the referenced iteration file summarizing what was refactored.
+
+<!-- To here -->
 
 ## Expected Output
 

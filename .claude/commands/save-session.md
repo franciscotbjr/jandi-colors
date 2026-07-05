@@ -1,3 +1,7 @@
+---
+description: Save session progress by updating memory.md and iteration files
+---
+
 # Save Session
 
 > Use at the end of a work session to persist progress. The AI automatically updates `.stateful-spec/memory.md` and the active iteration file.
@@ -12,7 +16,7 @@ You are helping the developer save their session progress. Your job is to update
 - Update the active iteration file with completed tasks
 - Ensure nothing is lost between sessions
 
-> **Note:** `save-session` preserves the current cycle open. To definitively close an implementation cycle, use `/project:end-session` instead.
+> **Note:** `save-session` preserves the current cycle open. To definitively close an implementation cycle, use `end-session` instead.
 
 ---
 
@@ -38,7 +42,7 @@ Read the following files:
 
 If there was **substantial work** this session but **no** suitable iteration file exists (or none was in progress):
 
-- **Preferred:** Create a **retroactive** iteration file `.stateful-spec/history/NNN-[name].md`, with description and tasks reflecting what was done, status `done` or `review`, and link any commits in **References**.
+- **Preferred:** Create a **retroactive** iteration file `.stateful-spec/history/NNN-[name].md` using `templates/implementation/iteration.md`, with description and tasks reflecting what was done, status `done` or `review`, and link any commits in **References**. For the next `NNN`, scan **both** `history/` and `history/.archived/` so an archived number is never reused (see `methodology/history-archiving.md`).
 - **Minimum:** Update `.stateful-spec/memory.md` only — add a row to **Recent Completions** or **Key Decisions** so the session is not lost.
 
 Then continue with STEP 3 if you now have an iteration file to update; otherwise skip to STEP 4 (memory-only save).
@@ -63,6 +67,18 @@ Open the active iteration file (when present) and update it:
 **Update status:**
 - If all acceptance criteria are met, change status to `done`
 - If blocked, change status to `blocked` and note why
+
+**Failure sweep (light):**
+- Enumerate any `[INCIDENT]` entries in the Session Log (in-flow process failures; see
+  `methodology/qa-phase.md`) and fold each into the Engrama `Learnings`, routing durable ones to
+  memory / `O-NNN` — so an incident is not lost between sessions.
+
+**Update Engramas:**
+- Run the Engramas map-reduce compaction on the current iteration file:
+  1. **Map:** Group Session Log entries in batches of 5. For each batch, synthesize a 1-2 line summary capturing the operations performed.
+  2. **Reduce:** Combine the **Description**, batch summaries, **Decisions Made**, and **Blockers & Notes** into three engram fields: `Summary` (1-2 sentences summarizing what was done and delivered), `Key Decisions` (up to 3 bullets, `—` if none), `Learnings` (up to 3 bullets from blockers, notes, or insights, `—` if none).
+  3. Update the corresponding row (`#` = iteration number) in the **Engramas** table in `memory.md`.
+- **Two-tier compaction:** When updating an engram row, check whether the active engram count (rows with a numeric `#`, excluding the Archive row) exceeds the tier threshold N (default 10, configured in the comment above the Engramas table). If it does, merge the oldest active row into the **Archive** row (numbered `0-archived`, the last row in the table). **Before collapsing it, append that row's full content verbatim to `history/.archived/memory.md`** so the fold loses no detail (see `methodology/history-archiving.md`). Then synthesize a 2-3 sentence summary covering all archived iterations for `Summary`, and fold relevant key decisions and learnings into `Key Decisions` and `Learnings`. This keeps the Engramas table bounded at N+1 rows regardless of project age.
 
 Show the developer the changes and ask:
 > "Here are the updates to the iteration file. Does this look correct?"
@@ -99,7 +115,7 @@ After updating `.stateful-spec/memory.md` and (if applicable) an iteration file,
 > - `.stateful-spec/history/[iteration-file].md` — [brief summary of changes, or "skipped — memory-only save"]
 > - `.stateful-spec/memory.md` — [brief summary of changes]
 >
-> "Next time, use `/project:resume-session` to pick up where you left off."
+> "Next time, use `@resume-session` (Cursor), your agent's resume command, or `.stateful-spec/operations/resume-session.md` if native commands aren't set up, to pick up where you left off."
 
 ### STEP 6 — Suggest Commit (Optional)
 
