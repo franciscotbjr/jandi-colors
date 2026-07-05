@@ -18,3 +18,4 @@ packages/rust/*.pdb
 packages/rust/mutants.out*/
 publish.sh
 
+.claude/settings.json
