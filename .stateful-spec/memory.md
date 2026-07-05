@@ -29,6 +29,7 @@
 - [x] Security audit remediation — Rust crate (crates.io) → `history/005-rust-security-audit.md` (2026-05-11)
 - [x] Adicionar referência Rust ao README.md raiz + correções nos READMEs internos → `history/006-readme-rust-reference.md` (2026-05-11)
 - [x] Fix npm build cache (GitHub Actions) → `history/007-fix-npm-build-cache.md` (2026-06-12)
+- [x] Stateful Spec sync to upstream `main` → `history/008-stateful-spec-sync.md` (2026-07-05)
 
 ## Key Decisions
 
@@ -42,6 +43,7 @@
 | 2026-05-09 | RGB/HSL hardcoded + validacao matematica | Precisao garantida por teste |
 | 2026-05-09 | CI automatizado com GitHub Actions | Pipeline completo com test + build + publish em tags |
 | 2026-05-09 | ESLint + Prettier (strict) | Familiar, plugins maduros |
+| 2026-07-05 | Sync Stateful Spec to upstream `main` (full sync) | Adopt Project Type, Engramas, intake+backlog, history-archiving, QA-phase; fix stale/dangling AGENTS.md refs (it. 008) |
 
 ## Constraints & Reminders
 
@@ -65,6 +67,33 @@
 | 005 | Security audit remediation — Rust crate | done | 2026-05-11 |
 | 006 | Adicionar referência Rust ao README.md raiz | done | 2026-05-11 |
 | 007 | Fix npm build cache (GitHub Actions) | done | 2026-06-12 |
+| 008 | Stateful Spec sync to upstream `main` | done | 2026-07-05 |
+
+## Engramas
+
+> Compiled memory from history. The agent reads this section for context without
+> loading all `history/` files. Each row links to the History Index via `#`.
+> If the engram is insufficient, consult the corresponding history file.
+>
+> **Two-tier compaction:** The table holds at most `N` active rows (default 10)
+> plus one Archive row. When the active row count exceeds N, the oldest row merges
+> into the Archive row at the bottom — first appending that row's full content
+> verbatim to `history/.archived/memory.md` so the fold loses no detail (see
+> `methodology/history-archiving.md`).
+
+<!-- N = 10 -->
+
+| # | Summary | Key Decisions | Learnings |
+|---|---------|---------------|------------|
+| 008 | Synced Stateful Spec to upstream `main` (full sync): refreshed methodology, set Project Type software, added Engramas + intake/backlog, rebuilt AGENTS.md, synced ports. | Adopt upstream unified port format (`/name`); vendor `prompts/operations/` as canonical source; exclude persona / Cursor / flow tooling | A lean older-schema install can be brought current without touching product code — the sync is doc-only |
+| 007 | Fixed the npm build cache in the GitHub Actions workflow so CI builds succeed. | — | CI cache config must match the package's lockfile path |
+| 006 | Added a Rust usage reference to the root README and corrected the internal package READMEs. | — | — |
+| 005 | Remediated the security audit findings for the Rust crate (crates.io). | Rust crate is `#![no_std]` with feature flags (frameworks / serde / contrast) | — |
+| 004 | Remediated the security audit findings for the TypeScript npm package. | No runtime dependencies — devDependencies only (tsup, vitest, typescript, eslint, prettier) | — |
+| 003 | Published jandi-colors as a Rust crate to crates.io. | Publish targets are npm + cargo; `CARGO_REGISTRY_TOKEN` kept as a repo secret | — |
+| 002 | Published `@jandi/colors` as a TypeScript npm package (dual ESM/CJS via tsup). | tsup bundler (ESM+CJS+.d.ts in one command); `@jandi` scope created manually; `NPM_TOKEN` as a repo secret | — |
+| 001 | Onboarded the project onto Stateful Spec and set up the initial multi-format token structure. | Adopt Stateful Spec; monorepo without workspaces; RGB/HSL hardcoded + math validation; ESLint+Prettier strict; GitHub Actions CI | Duplicated static assets + anti-drift tests keep the 8 hex values consistent across formats |
+| 0-archived | _(no iterations archived yet)_ | — | — |
 
 ## Project Structure (after v0.1.0)
 

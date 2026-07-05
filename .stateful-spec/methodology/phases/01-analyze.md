@@ -13,7 +13,7 @@
 
 - Feature request, bug report, or change description
 - Existing codebase (if applicable)
-- Project Definition
+- Project Definition (`templates/project/project-definition.md`)
 
 ## Activities
 
@@ -63,6 +63,8 @@ A clear understanding documented as:
 3. **Dependency list** — What this work touches
 4. **Open questions** — Unknowns that need resolution
 
+This can be a section in an issue, a chat message, or a dedicated analysis document. The format matters less than having the information explicitly stated.
+
 ## Completion Criteria
 
 - [ ] Requirements are understood and stated in your own words
@@ -80,4 +82,4 @@ A clear understanding documented as:
 
 ## Next Phase
 
-After analysis is complete, proceed to Phase 2: Plan.
+After analysis is complete, proceed to [Phase 2: Plan](02-plan.md).

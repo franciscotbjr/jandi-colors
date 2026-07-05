@@ -10,7 +10,7 @@
 ## Inputs
 
 - Plan output (architecture, milestones, blockers resolved)
-- Project Definition
+- Project Definition (`templates/project/project-definition.md`)
 - Specification templates from `templates/specification/`
 
 ## Activities
@@ -55,6 +55,8 @@ Save completed specs in a location defined by the project. Common patterns:
 - Issue tracker (GitHub Issues, Jira, Linear)
 - Wiki or documentation system
 
+The methodology does not prescribe where specs live — that's a project-level decision.
+
 ## Outputs
 
 1. **One or more filled specification documents** — Each covering a discrete unit of work
@@ -85,4 +87,4 @@ Not every task needs a full spec:
 
 ## Next Phase
 
-After specifications are complete, proceed to Phase 4: Implement.
+After specifications are complete, proceed to [Phase 4: Implement](04-implement.md).

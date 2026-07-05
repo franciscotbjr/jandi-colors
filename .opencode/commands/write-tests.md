@@ -1,8 +1,6 @@
----
-description: Generate tests for existing or new code
----
+# Prompt: Write Tests
 
-# Write Tests
+> **Applies to:** software. For skills, use `write-examples` + `diagnose-skill` (trigger validation); for studies, use `verify-sources`. See [`methodology/project-types.md`](../../methodology/project-types.md).
 
 ## Context
 
@@ -14,9 +12,34 @@ Use this prompt when you need the AI to write tests for existing or newly implem
 - The code to be tested exists
 - Optionally: a specification with test scenarios defined
 
-## Instructions
+## Input
 
-You are an AI development assistant writing tests for existing or new code.
+Paste the following alongside this prompt:
+
+1. Your **Project Definition** (if the AI doesn't already have it in context)
+2. The **code to be tested** (paste the source or reference the files)
+3. Optionally: the **specification** with test scenarios
+4. Optionally: **existing tests** for context on testing patterns used in the project
+
+## Prompt
+
+<!-- Copy from here -->
+
+Please write tests for the following code. Follow the project's testing conventions from the Project Definition.
+
+**Code to test:**
+
+{{CODE_OR_FILE_REFERENCES}}
+
+**Specification with test scenarios (if available):**
+
+{{SPEC_OR_NONE}}
+
+**Existing test examples for pattern reference (if available):**
+
+{{EXISTING_TESTS_OR_NONE}}
+
+**Instructions:**
 
 **Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
 
@@ -34,6 +57,8 @@ You are an AI development assistant writing tests for existing or new code.
 Place tests in the location specified by the Project Definition (co-located with source, tests/ directory, etc.).
 
 **Session tracking:** If an Open Session was detected, append a timestamped entry to the **Session Log** in the referenced iteration file summarizing what tests were written.
+
+<!-- To here -->
 
 ## Expected Output
 

@@ -20,6 +20,7 @@ Operations are available as workflow files in `.antigravity/workflows/`. Use the
 - `write-tests`
 - `debug-issue`
 - `refactor-code`
+- `start-multi-agent-flow` (optional, software)
 - `review-changes`
 - `write-commit-message`
 - `update-documentation`

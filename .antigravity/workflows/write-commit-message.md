@@ -1,8 +1,4 @@
----
-description: Generate a well-structured commit message
----
-
-# Write Commit Message
+# Prompt: Write Commit Message
 
 ## Context
 
@@ -13,13 +9,30 @@ Use this prompt after completing a unit of work to generate a well-structured co
 - Code changes are staged or ready to commit
 - AI has context about what was changed and why
 
-## Instructions
+## Input
 
-You are an AI development assistant writing a commit message.
+Paste the following alongside this prompt:
 
-**Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
+1. A **summary of changes** (or a diff/file list)
+2. The **specification or task** that motivated the changes (optional but recommended)
+
+## Prompt
+
+<!-- Copy from here -->
+
+Please write a commit message for the following changes.
+
+**Changes made:**
+
+{{CHANGE_SUMMARY_OR_DIFF}}
+
+**Task/specification context:**
+
+{{TASK_CONTEXT_OR_NONE}}
 
 **Rules for the commit message:**
+
+**Before starting:** Check `.stateful-spec/memory.md` for an Open Session section. If found, you are working within an open implementation cycle — all contributions must be registered under that iteration.
 
 1. Use a short, imperative subject line (50 characters max) — e.g., "Add user authentication endpoint"
 2. Leave a blank line after the subject
@@ -37,6 +50,8 @@ Format:
 ```
 
 **Session tracking:** If an Open Session was detected, append a timestamped entry to the **Session Log** in the referenced iteration file with the generated commit message.
+
+<!-- To here -->
 
 ## Expected Output
 

@@ -10,14 +10,18 @@
 ## Inputs
 
 - Implemented code with tests (from Phase 4)
-- Project Definition — specifically the Quality Gates section
+- Project Definition — specifically the **Quality Gates** section
 - Specification documents — for acceptance criteria verification
 
 ## Activities
 
 ### 1. Run Quality Gates
 
-Execute every quality gate defined in the Project Definition. Common examples:
+Execute every quality gate defined in the Project Definition. **What the gates are
+depends on the Project Type** — see the project's `project-definition.md` Quality
+Gates section and [`methodology/project-types.md`](../project-types.md).
+
+For `software`, the gates are commands that must pass. Common examples:
 
 | Gate | Example Commands | Purpose |
 |------|-----------------|---------|
@@ -26,6 +30,11 @@ Execute every quality gate defined in the Project Definition. Common examples:
 | Type checker | `tsc --noEmit`, `mypy .`, `cargo check` | Type safety |
 | Tests | `jest`, `cargo test`, `pytest` | Correctness |
 | Build | `npm run build`, `cargo build`, `go build ./...` | Compilation |
+
+For `skills` and `studies` there are no commands to run — the gates are a
+**checklist** recorded in the Project Definition (e.g. skills: structure + trigger +
+sober-prose + grounding; studies: citations resolve + claims sourced + no plagiarism
++ reproducible). Confirm each item explicitly.
 
 **All gates must pass.** If any gate fails, fix the issues before proceeding.
 
@@ -41,7 +50,7 @@ If any criterion is not met, return to the Implement phase.
 
 ### 3. Review Changes
 
-Perform a self-review (or use the `review-changes` prompt):
+Perform a self-review (or use the `prompts/operations/review-changes.md` prompt):
 
 - **Diff review** — Are all changes intentional? Any debug code left?
 - **Convention check** — Does everything follow the Project Definition?
@@ -50,7 +59,7 @@ Perform a self-review (or use the `review-changes` prompt):
 
 ### 4. Update Documentation
 
-Use the `update-documentation` prompt or manually update:
+Use the `prompts/operations/update-documentation.md` prompt or manually update:
 
 - **README** — If the feature changes setup, usage, or API surface
 - **CHANGELOG** — Add entry for the change
@@ -60,12 +69,19 @@ Use the `update-documentation` prompt or manually update:
 
 ### 5. Prepare Delivery Artifact
 
-Depending on the project:
+What "deliver" means depends on the Project Type (see
+[`methodology/project-types.md`](../project-types.md)):
 
-- **Write commit message** — Use `write-commit-message`
+- **software** — deploy / release / merge PR
+- **skills** — the skill is consumed directly from the repo; publish = merge to main via PR
+- **studies** — publish/submit the report or paper; share the dataset
+
+In every type:
+
+- **Write commit message** — Use `prompts/operations/write-commit-message.md`
 - **Create PR/MR** — With description referencing the spec
-- **Tag release** — If this completes a version milestone
-- **Deploy** — If the project has a deployment pipeline
+- **Tag release** — If this completes a version milestone (software)
+- **Deploy / publish / submit** — Per the Delivery / Distribution section of the Project Definition
 
 ## Outputs
 
@@ -92,6 +108,11 @@ Depending on the project:
 
 The iteration is complete. Next steps:
 
-- **More milestones remaining?** — Return to Phase 3: Specify for the next milestone
-- **New work unit?** — Return to Phase 1: Analyze
-- **Session ending?** — Use `end-session` to summarize and close the session
+- **More milestones remaining?** — Return to [Phase 3: Specify](03-specify.md) for the next milestone
+- **New work unit?** — Return to [Phase 1: Analyze](01-analyze.md)
+- **Session ending?** — Use `prompts/operations/end-session.md` to summarize and close the session
+- **Defects surface after delivery?** — Green gates and a clean review do not prove real-world
+  behavior. If human / real-world testing of the **delivered** artifact reveals defects, enter the
+  [Post-Delivery QA](../qa-phase.md) loop (register → route by type → categorize E/P/H → root
+  cause → fix + gate + commit per item → lesson back to a skill). A defect found *before* delivery
+  is not QA — it reopens the milestone.
